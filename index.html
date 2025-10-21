@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Ivy Homes Dashboard Rotator</title>
+  <style>
+    body { margin: 0; background: #111; }
+    iframe {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      border: none;
+      background: #111;
+    }
+  </style>
+</head>
+<body>
+  <iframe id="dashboardFrame"></iframe>
+  <script>
+    const urls = [
+      "https://crm.zoho.com/crm/specific/ViewChartImage?width=1000&height=500&embedDetails=fcd97beb6fc36217bc2cf97dd2ef6995b8ec5c6089697fcb606be4edf59a076e5d2f86cb57ae579bc9cc9282829f63df1f59a5ee37b8a635f42f8f52d822ca697e0119b97487bb1def3749bd2f972643d3d8af927b5e9d94886036b565c45c3ae29a8272ec61eace7e683ed76c6f5a11",
+      "https://crm.zoho.com/crm/specific/ViewChartImage?width=1000&height=500&embedDetails=b3e511a4a281952ad90d99ccf70208ddcb3973951ee99ee56da0a1369855a536be829a05f13b678f991641a75ee6500a0615a8bd803757b454bd9de1b6af8a83c98b5c3f3e26e017061bbf0469a69931f4926a35fa3007015ca1637ca9697c162cbafc4db6b50d723f884b1dbeca153b",
+      "https://crm.zoho.com/crm/specific/ViewChartImage?width=1000&height=500&embedDetails=99753c4b7e188a45270da2769828ea5c648288284e02e1d0fb516d3815f40df4dbd2831bb72b938004d790690536ade8215b799aa431a8659abc5770cb56168d3fffa16d22ad0442b3e52abb1bcb511c456aa5441344c5a9d433d16f3b292a5003eca6f4590e3e59729e559b07afb33e",
+      "https://crm.zoho.com/crm/specific/ViewChartImage?width=1000&height=500&embedDetails=846870ea165bd082bb8fec649c48038d7257095dcc67e0e8337602011086554e0b5c3851c925f3f787f147f8dd3c46742a9e34b3abdb9aef0ed41056cc923b1d818ecf7eeb39aa8812a0bc050094dda27b3713afd7ac508df96729af798535d2604051f4bc64aee9d2fbb58628634ebd"
+    ];
+    let idx = 0;
+    const frame = document.getElementById('dashboardFrame');
+    function rotate() {
+      frame.src = urls[idx];
+      idx = (idx + 1) % urls.length;
+    }
+    rotate(); // Show first segment immediately
+    setInterval(rotate, 60000); // 60000ms = 1 minute
+  </script>
+</body>
+</html>
